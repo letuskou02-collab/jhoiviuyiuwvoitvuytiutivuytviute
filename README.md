@@ -1,62 +1,76 @@
-# National Road Sticker App
+# 🛣 国道ステッカーコレクション
 
-This is a Progressive Web App (PWA) designed for tracking and managing national road sticker acquisition records. The application allows users to easily add, view, and manage their sticker records, providing a seamless experience on iPhone and other devices.
+日本の一般国道（1号〜507号）のステッカー取得状況を記録するPWAアプリです。
 
-## Project Structure
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://YOUR_USERNAME.github.io/kokudo-sticker-pwa/)
 
-The project consists of the following files and directories:
+## ✨ 機能
 
-- `src/index.html`: The main HTML file that defines the basic structure of the application.
-- `src/index.css`: The CSS file that defines the styles for the application.
-- `src/index.js`: The entry point of the application, responsible for initializing JavaScript and rendering components.
-- `src/components/header.js`: Defines the header component, displaying the app title and navigation.
-- `src/components/sticker-list.js`: Defines the component that displays the list of stickers.
-- `src/components/sticker-form.js`: Defines the form component for adding new stickers.
-- `src/services/db.js`: Service file for handling database-related operations, managing sticker retrieval and storage.
-- `src/services/camera.js`: Service file for handling camera functionality, providing the ability to take photos of stickers.
-- `src/types/index.ts`: Contains TypeScript type definitions used throughout the application.
-- `public/manifest.json`: The PWA manifest file that defines the app's name, icons, display mode, and other settings.
-- `public/service-worker.js`: File for configuring the service worker, implementing offline functionality and cache management.
-- `public/icons`: Directory for storing icons used in the application.
-- `package.json`: npm configuration file that defines project dependencies and scripts.
+- 📋 **約260路線を網羅** — 一桁・二桁・三桁国道すべてをカバー
+- ✅ **取得状況の記録** — 取得済み/未取得を管理
+- 📝 **メモ機能** — 撮影場所や取得日のメモ
+- 🗂 **地方別フィルタ** — 北海道〜沖縄の10地方で絞り込み
+- 🔍 **検索機能** — 号数・地方名・区間で検索
+- 📊 **進捗バー** — 地方別・全体の取得率を可視化
+- 📱 **PWA対応** — ホーム画面に追加、オフライン動作
+- 💾 **データ管理** — JSON形式でエクスポート/インポート
 
-## Getting Started
+## 📸 スクリーンショット
 
-To get started with the National Road Sticker App, follow these steps:
+> *(スクリーンショットをここに追加)*
 
-1. Clone the repository:
-   ```
-   git clone <repository-url>
-   ```
+## 🚀 使い方
 
-2. Navigate to the project directory:
-   ```
-   cd national-road-sticker-app
-   ```
+### ブラウザで開く
 
-3. Install the dependencies:
-   ```
-   npm install
-   ```
+[GitHub Pages のライブデモ](https://YOUR_USERNAME.github.io/kokudo-sticker-pwa/) を開くだけで使えます。
 
-4. Start the development server:
-   ```
-   npm start
-   ```
+### ローカルで実行
 
-5. Open your browser and navigate to `http://localhost:3000` to view the application.
+```bash
+git clone https://github.com/YOUR_USERNAME/kokudo-sticker-pwa.git
+cd kokudo-sticker-pwa
+python3 -m http.server 3456
+# → http://localhost:3456 をブラウザで開く
+```
 
-## Features
+### スマートフォンにインストール（PWA）
 
-- User-friendly interface for managing national road sticker records.
-- Ability to add new stickers with photos.
-- View and manage existing sticker records.
-- Offline functionality through service workers.
+1. スマートフォンのブラウザでサイトを開く
+2. 「ホーム画面に追加」をタップ
+3. アプリとして利用可能
 
-## Contributing
+## 🛠 技術スタック
 
-Contributions are welcome! Please feel free to submit a pull request or open an issue for any suggestions or improvements.
+- **フロントエンド**: HTML5 / CSS3 / JavaScript (Vanilla)
+- **PWA**: Web App Manifest + Service Worker（Cache First戦略）
+- **データ永続化**: localStorage
+- **CI/CD**: GitHub Actions → GitHub Pages
 
-## License
+## 📁 ファイル構成
 
-This project is licensed under the MIT License. See the LICENSE file for more details.
+```
+kokudo-sticker-pwa/
+├── index.html          # メインHTML
+├── style.css           # スタイルシート
+├── app.js              # アプリケーションロジック
+├── sw.js               # Service Worker
+├── manifest.json       # PWAマニフェスト
+├── data/
+│   └── routes.js       # 国道データ（約260路線）
+├── icons/
+│   ├── icon.svg
+│   ├── icon-192.png
+│   └── icon-512.png
+└── .github/
+    └── workflows/
+        └── deploy.yml  # GitHub Actions
+```
+
+## 🤝 コントリビュート
+
+バグ報告・機能提案は [Issues](https://github.com/YOUR_USERNAME/kokudo-sticker-pwa/issues) へどうぞ。
+
+## 📄 ライセンス
+
+MIT License
